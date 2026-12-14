@@ -24,6 +24,10 @@ html {
   scroll-behavior: smooth;
 }
 
+main section[id] {
+  scroll-margin-top: 96px;
+}
+
 body {
   margin: 0;
   color: var(--ink);
@@ -77,7 +81,7 @@ a {
 
 .brand {
   display: flex;
-  width: 188px;
+  width: 224px;
   flex: 0 0 auto;
   align-items: center;
 }
@@ -147,6 +151,16 @@ a {
     radial-gradient(ellipse at 91% 11%, rgb(20 180 201 / 22%), transparent 27%),
     radial-gradient(ellipse at 73% 98%, rgb(32 84 215 / 24%), transparent 34%),
     linear-gradient(118deg, #102a43 5%, #102a43 49%, #123a59 100%);
+}
+
+.hero-brand-mark {
+  position: absolute;
+  top: 50%;
+  right: max(24px, calc((100% - 1120px) / 2));
+  width: clamp(250px, 30vw, 390px);
+  opacity: .2;
+  transform: translateY(-50%);
+  pointer-events: none;
 }
 
 .hero-content {
@@ -226,6 +240,52 @@ a {
   color: #f4fbfc;
   font-size: 12px;
   font-weight: 600;
+}
+
+.hero-countdown {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 20px;
+  margin-top: 18px;
+  padding: 11px 16px;
+  border-left: 2px solid var(--cyan);
+  background: rgb(255 255 255 / 7%);
+}
+
+.countdown-label {
+  max-width: 105px;
+  margin: 0;
+  color: #d3e2e9;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.countdown-values {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+}
+
+.countdown-values div {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+}
+
+.countdown-values strong {
+  color: var(--white);
+  font-family: "Manrope", sans-serif;
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.countdown-values span {
+  color: #9eb4c2;
+  font-size: 9px;
+  text-transform: uppercase;
 }
 
 .meta-divider {
@@ -333,7 +393,7 @@ a {
   right: 5%;
   width: 270px;
   height: 270px;
-  opacity: .7;
+  opacity: .3;
 }
 
 .hero-circuit span,
@@ -545,6 +605,84 @@ a {
   overflow: hidden;
   color: var(--white);
   background: var(--navy-deep);
+}
+
+.academic-section {
+  background: linear-gradient(180deg, #f1f6f8, #fff);
+}
+
+.academic-panel {
+  display: grid;
+  grid-template-columns: 1fr .9fr;
+  align-items: center;
+  gap: 52px;
+  padding: 36px 42px;
+  border: 1px solid #e1eaef;
+  background: var(--white);
+}
+
+.academic-copy h2 {
+  margin: 0;
+  color: var(--navy);
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(36px, 5vw, 57px);
+  font-weight: 700;
+  letter-spacing: -.065em;
+  line-height: 1.08;
+}
+
+.academic-copy .body-copy {
+  margin-top: 17px;
+}
+
+.academic-status {
+  position: relative;
+  display: flex;
+  min-height: 230px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  gap: 14px;
+  color: var(--white);
+  background:
+    radial-gradient(ellipse at 90% 10%, rgb(8 169 194 / 34%), transparent 42%),
+    var(--navy);
+  text-align: center;
+}
+
+.academic-status img {
+  position: absolute;
+  width: 205px;
+  opacity: .12;
+}
+
+.status-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 13px;
+  border: 1px solid rgb(138 220 228 / 45%);
+  border-radius: 999px;
+  color: #b6edf1;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+
+.status-pill span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--orange);
+}
+
+.academic-status p {
+  position: relative;
+  margin: 0;
+  color: #c1d1dc;
+  font-size: 13px;
 }
 
 .guest-grid {
@@ -821,17 +959,32 @@ a {
 
 .proposal-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 14px;
   margin-top: 48px;
-  border: 1px solid #dfe8ed;
-  background: #dfe8ed;
+}
+
+.proposal-item:nth-child(4) {
+  grid-column: 2 / span 2;
+}
+
+.proposal-item:nth-child(5) {
+  grid-column: 4 / span 2;
 }
 
 .proposal-item {
-  min-height: 174px;
+  grid-column: span 2;
+  min-height: 164px;
   padding: 23px 24px 24px;
-  background: var(--paper);
+  border: 1px solid #dfe8ed;
+  border-radius: 5px;
+  background: var(--white);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.proposal-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgb(16 42 67 / 8%);
 }
 
 .proposal-index {
@@ -859,12 +1012,13 @@ a {
 }
 
 .submission-banner {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
   align-items: center;
-  justify-content: space-between;
-  gap: 35px;
-  margin-top: 27px;
-  padding: 30px 34px;
+  gap: 44px;
+  margin-top: 36px;
+  padding: 34px;
+  border-radius: 7px;
   color: var(--white);
   background:
     radial-gradient(ellipse at 95% 0%, rgb(8 169 194 / 34%), transparent 42%),
@@ -896,9 +1050,20 @@ a {
 
 .submission-action {
   display: flex;
+  width: 100%;
   flex-direction: column;
   align-items: flex-start;
-  gap: 9px;
+  gap: 12px;
+  padding: 22px 24px;
+  border: 1px solid rgb(255 255 255 / 20%);
+  border-radius: 5px;
+  background: rgb(255 255 255 / 7%);
+}
+
+.submission-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
 }
 
 .button-primary {
@@ -1034,6 +1199,10 @@ a {
     width: min(100% - 36px, 560px);
   }
 
+  main section[id] {
+    scroll-margin-top: 112px;
+  }
+
   .header-inner {
     min-height: 72px;
     flex-wrap: wrap;
@@ -1042,7 +1211,7 @@ a {
   }
 
   .brand {
-    width: 148px;
+    width: 170px;
   }
 
   .main-nav {
@@ -1072,6 +1241,12 @@ a {
     min-height: 590px;
   }
 
+  .hero-brand-mark {
+    right: -65px;
+    width: 260px;
+    opacity: .13;
+  }
+
   .hero-content {
     padding-block: 70px 58px;
   }
@@ -1087,9 +1262,18 @@ a {
     font-size: 10px;
   }
 
+  .hero-countdown {
+    gap: 14px;
+    padding: 10px 12px;
+  }
+
+  .countdown-values {
+    gap: 12px;
+  }
+
   .hero-circuit {
     right: -90px;
-    opacity: .4;
+    opacity: .15;
   }
 
   .section-pad {
@@ -1133,6 +1317,16 @@ a {
   .ring-two { width: 120px; height: 120px; }
   .ring-three { width: 65px; height: 65px; }
 
+  .academic-panel {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 28px;
+  }
+
+  .academic-status {
+    min-height: 180px;
+  }
+
   .section-heading {
     align-items: start;
     flex-direction: column;
@@ -1142,6 +1336,19 @@ a {
   .proposal-grid {
     grid-template-columns: repeat(2, 1fr);
     margin-top: 34px;
+  }
+
+  .proposal-item {
+    grid-column: auto;
+  }
+
+  .proposal-item:nth-child(4),
+  .proposal-item:nth-child(5) {
+    grid-column: auto;
+  }
+
+  .proposal-item:last-child {
+    grid-column: 1 / -1;
   }
 
   .organizer-grid {
@@ -1156,10 +1363,13 @@ a {
   }
 
   .submission-banner {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 26px;
+    grid-template-columns: 1fr;
+    gap: 24px;
     padding: 26px 22px;
+  }
+
+  .submission-action {
+    padding: 20px;
   }
 
   .details-grid {
@@ -1179,6 +1389,12 @@ a {
 }
 
 @media (max-width: 420px) {
+  .hero-brand-mark {
+    right: -115px;
+    width: 235px;
+    opacity: .11;
+  }
+
   .hero-meta {
     width: 100%;
     gap: 8px;
@@ -1194,6 +1410,28 @@ a {
     gap: 16px;
   }
 
+  .hero-countdown {
+    width: 100%;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .countdown-label {
+    max-width: none;
+  }
+
+  .countdown-values {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .countdown-values div {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 4px;
+  }
+
   .hero-note {
     align-items: flex-start;
     line-height: 1.6;
@@ -1201,6 +1439,18 @@ a {
 
   .proposal-grid {
     grid-template-columns: 1fr;
+  }
+
+  .proposal-item:last-child {
+    grid-column: auto;
+  }
+
+  .academic-panel {
+    padding: 23px 18px;
+  }
+
+  .academic-status {
+    min-height: 160px;
   }
 
   .organizer-info {

@@ -36,31 +36,22 @@ El formulario ya está conectado al botón **Presentá tu propuesta** del sitio.
 Cuando publiques el cambio, quienes visiten el sitio podrán abrirlo para enviar
 sus propuestas.
 
-## Publicar en GitHub Pages
+## Sitio beta en GitHub Pages
 
-1. Iniciá sesión en GitHub con la cuenta asociada a `jiaeoficial@gmail.com` y creá un repositorio llamado `jiae-2027`.
-2. Desde esta carpeta, inicializá Git y subí los archivos a la rama `main`:
+- Sitio: [jiaeoficial.github.io/jiae-2027-beta](https://jiaeoficial.github.io/jiae-2027-beta/)
+- Repositorio: [jiaeoficial/jiae-2027-beta](https://github.com/jiaeoficial/jiae-2027-beta)
 
-   ```sh
-   git init
-   git add .
-   git commit -m "Crear sitio JIAE 2027"
-   git branch -M main
-   git remote add origin https://github.com/USUARIO/jiae-2027.git
-   git push -u origin main
-   ```
-
-   Reemplazá `USUARIO` por el nombre de usuario de esa cuenta.
-3. En el repositorio, abrí **Settings → Pages** y seleccioná **GitHub Actions** como fuente.
-4. El flujo de trabajo de GitHub Actions publicará el sitio en `https://USUARIO.github.io/jiae-2027/` al subir cambios a `main`.
+Los cambios enviados a la rama `main` se publican automáticamente con GitHub Actions.
 
 El correo de contacto publicado en el sitio es `jiaeoficial@gmail.com`.
 
 ## Retratos del equipo
 
-Se agregaron los retratos disponibles de Matti Tedre y Santiago Hernández, con enlace a sus perfiles institucionales:
+El equipo organizador incluye retratos de Manuela Cabezas, Ivana Marsicano y
+Santiago Hernández proporcionados para el sitio. El retrato de Matti Tedre
+incluye enlace a su perfil institucional:
 
 - Matti Tedre: [UEFConnect](https://uefconnect.uef.fi/en/matti.tedre/)
-- Santiago Hernández: [EDyTIC-DGES](https://edytic.ces.edu.uy/index.php/cuvetic/expositores2024/31-cuvetic2024/expositores2024/163-prof-hernandez)
 
-Las tarjetas restantes muestran iniciales hasta contar con retratos identificados y autorizados para publicación. Antes de publicar el sitio, confirmar que se cuenta con permiso para reproducir los retratos descargados.
+Las tarjetas restantes muestran iniciales hasta contar con retratos autorizados
+para publicación.
